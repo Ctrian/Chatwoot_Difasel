@@ -2,6 +2,25 @@
 
 **Objetivo** — Abrir la ficha de ventas dentro de una conversación real de Chatwoot. En la demo, el selector de contactos simula la conversación que elegirá el agente en Chatwoot. La pestaña solo carga la ficha de `/panel`.
 
+## Primera tarea al retomar · 18 de diciembre de 2026
+
+- [ ] **Entender para qué sirve el subdominio de ventas antes de decidir si lo configuramos.** La propuesta sigue abierta. Para revisarla basta la demo local, sin encender AWS.
+
+### Si todo se ve dentro de Chatwoot, ¿para qué sirve otra dirección?
+
+La pestaña se ve dentro de Chatwoot, pero la ficha la genera otra aplicación, Difasel Ventas. El navegador necesita una dirección para pedirle esa ficha y mostrarla dentro de la conversación. Ese es el propósito de la dirección de ventas.
+
+1. El vendedor abre Chatwoot en `chat.example.com` y elige una conversación.
+2. Al entrar en **Difasel Ventas**, el navegador carga `https://ventas.example.com/panel` dentro de la pestaña. El vendedor sigue en Chatwoot y el cliente no necesita abrir ningún enlace.
+3. Chatwoot indica qué conversación está activa. El panel verifica el acceso y muestra la ficha correspondiente.
+
+Los dominios anteriores son ejemplos. Ambos nombres pueden apuntar a la misma instancia EC2. Caddy usa el nombre solicitado para dirigir cada petición al contenedor correspondiente. No hace falta contratar otro servidor.
+
+**Por qué se propuso un subdominio** — El [piloto actual](server.mjs) exige que Chatwoot y el panel tengan orígenes web distintos. Es una decisión de diseño del piloto. Servir la ficha bajo una ruta del propio Chatwoot, como `chat.example.com/ventas`, requeriría adaptar la aplicación y revisar la configuración de Caddy.
+
+- [ ] Probar el cambio de cliente en la demo e identificar qué parte reemplazará Chatwoot y qué parte seguirá mostrando Difasel Ventas.
+- [ ] Resolver las dudas sobre las dos direcciones y decidir si se mantiene el subdominio propuesto. Dejar la fase 2 de Contífico para más adelante.
+
 ## Al recuperar acceso al servidor
 
 Chatwoot y Caddy se ejecutan en Docker. La configuración de producción aún está pendiente de revisión.
