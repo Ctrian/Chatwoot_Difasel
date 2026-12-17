@@ -1,0 +1,24 @@
+name: difasel-ventas
+services:
+  ventas:
+    build: .
+    restart: unless-stopped
+    environment:
+      MODE: pilot
+      PORT: 4173
+      CHATWOOT_ORIGIN: ${CHATWOOT_ORIGIN:?Configura el origen HTTPS de Chatwoot}
+      APP_ORIGIN: ${APP_ORIGIN:?Configura el origen HTTPS del panel}
+      CHATWOOT_ACCOUNT_ID: ${CHATWOOT_ACCOUNT_ID:?Falta el ID de cuenta}
+      CHATWOOT_API_TOKEN: ${CHATWOOT_API_TOKEN:?Falta el token del agente piloto}
+      PILOT_CODE: ${PILOT_CODE:?Falta el código del piloto}
+    ports:
+      - "127.0.0.1:4173:4173"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4173/healthz').then(r=>process.exit(r.ok?0:1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
