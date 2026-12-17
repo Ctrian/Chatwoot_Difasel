@@ -7,6 +7,8 @@ El primer hito es una cotización enviada a una conversación de prueba. La emis
 
 ## 1. Pestaña en Chatwoot y acceso de prueba
 
+La [lista de pendientes de despliegue](toDo.md) detalla qué revisar en Caddy y Docker antes de conectar la pestaña.
+
 - [x] Preparar el repositorio y una demo local sin credenciales con dos conversaciones ficticias.
 - [x] Solicitar el contexto con `chatwoot-dashboard-app:fetch-info`, validar origen y ventana, y descartar respuestas atrasadas al cambiar de conversación.
 - [x] Mostrar cliente, teléfono, correo, conversación, estado y agente en una vista adaptable.
