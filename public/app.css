@@ -1,0 +1,26 @@
+* { box-sizing:border-box }
+body { margin:0; color:#162f43; font:15px/1.5 system-ui,sans-serif; background:white }
+main { max-width:720px; margin:auto; padding:clamp(14px,4vw,28px) }
+header,.row,.person,footer,strong { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+header,.row { justify-content:space-between }
+header { margin-bottom:24px }
+strong { font-size:18px; letter-spacing:-.5px }
+b,#avatar { display:grid; place-items:center; border-radius:10px; background:#103c55; color:white; width:32px; height:32px }
+span { color:#116559; background:#e2f7f0; font-weight:600; font-size:13px; padding:4px 10px; border-radius:20px }
+#avatar { width:52px; height:52px; border-radius:50%; font-weight:700; background:#e2efff; color:#184d84 }
+small,dt,label { color:#54697a; font-size:14px }
+h1,h2 { margin:0; font-size:21px; letter-spacing:-.5px; overflow-wrap:anywhere }
+h2 { font-size:17px }
+dl { display:grid; grid-template-columns:1fr 1.2fr; gap:16px; margin:20px 0; padding-bottom:20px; border-bottom:1px solid #dce5eb }
+dd { margin:2px 0 0; font-weight:500; overflow-wrap:anywhere }
+input,select,button { font:inherit; padding:10px 14px; border:1px solid #bbccda; border-radius:8px; background:white; color:inherit }
+input,select { display:block; width:100%; margin:6px 0 16px }
+button { cursor:pointer; font-weight:600; font-size:14px }
+button:hover { background:#f1f7ff }
+#refresh,form button { background:#155bb5; color:white; border-color:#155bb5 }
+#refresh:hover,form button:hover { background:#104790 }
+footer { margin-top:16px }
+.demo { background:#eef3f8 }
+.demo main { padding-top:5vh }
+iframe { width:100%; height:510px; border:1px solid #dce5eb; border-radius:14px; background:white; box-shadow:0 8px 28px #172f4310 }
+@media(max-width:490px) { dl { grid-template-columns:1fr } iframe { height:620px } .demo main { padding-top:16px } }

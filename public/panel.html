@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Difasel Ventas</title>
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/panel.mjs"></script>
+</head>
+<body>
+  <main>
+    <header><strong><b aria-hidden="true">D</b> Difasel Ventas</strong><span id="mode">Solo lectura</span></header>
+    <p id="notice" role="status">Esperando el contexto de Chatwoot…</p>
+    <form hidden>
+      <label for="code">Código de acceso del piloto</label>
+      <input id="code" type="password" autocomplete="off" maxlength="64" required>
+      <button type="submit">Acceder</button>
+    </form>
+    <section hidden aria-live="polite">
+      <div class="person"><div id="avatar"></div><div><small>Cliente</small><h1 id="name"></h1></div></div>
+      <dl>
+        <div><dt>Teléfono</dt><dd id="phone"></dd></div>
+        <div><dt>Correo</dt><dd id="email"></dd></div>
+      </dl>
+      <div class="row"><h2 id="conversation"></h2><span id="status"></span></div>
+      <dl>
+        <div><dt>Canal</dt><dd id="channel"></dd></div>
+        <div><dt>Agente conectado</dt><dd id="agent"></dd></div>
+      </dl>
+    </section>
+    <footer>
+      <button id="refresh" type="button">Actualizar datos</button>
+      <button id="logout" type="button" hidden>Cerrar sesión</button>
+    </footer>
+  </main>
+</body>
+</html>
